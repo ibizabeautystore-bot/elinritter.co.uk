@@ -10,6 +10,7 @@
 <meta property="og:title" content="Elin Ritter | Shopify SEO &amp; AI Search for Fashion &amp; Beauty">
 <meta property="og:description" content="Freelance Shopify SEO and AI search (GEO) for fashion and beauty brands: part-time contracts, projects and monthly retainers. London or remote.">
 <meta property="og:url" content="https://elinritter.co.uk/">
+<meta property="og:image" content="https://elinritter.co.uk/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -20,6 +21,7 @@
   "name": "Elin Ritter",
   "jobTitle": "Shopify SEO and AI Search Specialist",
   "url": "https://elinritter.co.uk/",
+  "image": "https://elinritter.co.uk/hero.jpg",
   "email": "mailto:elin@elinritter.co.uk",
   "telephone": "+44 7770 564742",
   "address": { "@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB" },
@@ -64,7 +66,56 @@
   }
 
   /* Hero */
-  .hero { display: grid; gap: 2.5rem; padding-bottom: clamp(3rem, 8vw, 5rem); border-bottom: 1px solid var(--rule); }
+  .hero-band {
+    background-color: var(--ink);
+    /* Photo goes in the last layer: , url("hero.jpg") */
+    background-image: radial-gradient(120% 90% at 85% 10%, rgba(168, 51, 109, 0.55) 0%, rgba(42, 22, 48, 0) 60%),
+                      linear-gradient(160deg, #3a1d42 0%, #2a1630 55%, #1f1024 100%);
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+  }
+  .hero-band { position: relative; overflow: hidden; }
+  .hero {
+    position: relative;
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 2rem clamp(1.25rem, 5vw, 3rem) clamp(3rem, 8vw, 4.5rem);
+    display: grid;
+    align-content: end;
+  }
+  .hero-text { max-width: 34rem; }
+  @media (max-width: 51.99rem) { .hero { margin-top: -4.5rem; } }
+  .hero-photo { position: relative; }
+  .hero-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: 50% 25%;
+    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+  }
+  @media (min-width: 52rem) {
+    .hero { min-height: min(88vh, 46rem); padding-top: clamp(3rem, 9vw, 7rem); }
+    .hero-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 52%; }
+    .hero-photo img {
+      height: 100%;
+      aspect-ratio: auto;
+      object-position: 50% 30%;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%);
+              mask-image: linear-gradient(to right, transparent 0%, #000 38%);
+    }
+  }
+  .hero h1 { color: #fff; }
+  .hero .role { color: #f4c6dc; }
+  .hero .intro { color: rgba(255, 255, 255, 0.9); }
+  .hero .button { border-color: rgba(255, 255, 255, 0.85); color: #fff; }
+  .hero .button.primary { background: #fff; border-color: #fff; color: var(--ink); }
+  .hero .button:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .hero a:focus-visible, .hero .button:focus-visible { outline-color: #fff; }
+
   .hero h1 {
     font: 600 clamp(3.25rem, 11vw, 7.5rem)/0.92 var(--display);
     letter-spacing: -0.02em;
@@ -139,7 +190,6 @@
 
   .two-col { display: grid; gap: 0 3rem; }
   @media (min-width: 52rem) {
-    .hero { grid-template-columns: 1.1fr 1fr; align-items: end; }
     .two-col { grid-template-columns: 1fr 1fr; }
   }
 
@@ -165,10 +215,12 @@
 </style>
 </head>
 <body>
-<main class="page">
-
-  <header class="hero">
-    <div>
+<header class="hero-band">
+  <div class="hero-photo">
+    <img src="hero.jpg" alt="Elin Ritter" width="1100" height="1117" fetchpriority="high">
+  </div>
+  <div class="hero">
+    <div class="hero-text">
       <h1>Elin Ritter</h1>
       <p class="role">Shopify SEO and AI search for fashion and beauty brands</p>
       <p class="intro" style="margin-top:1.25rem">I make Shopify stores easier to find on Google and in AI answers, in six languages. I work freelance: part-time contracts of two to three days a week, fixed projects and monthly retainers, in London or remote.</p>
@@ -178,15 +230,10 @@
         <a class="button" href="https://elinritter.my.canva.site/">Design portfolio</a>
       </div>
     </div>
-    <figure class="listing">
-      <div class="listing-box" aria-hidden="true">
-        <p class="listing-url">elinritter.co.uk</p>
-        <p class="listing-title">Elin Ritter | Shopify SEO &amp; AI Search for Fashion &amp; Beauty</p>
-        <p class="listing-desc">Freelance Shopify SEO and AI search (GEO) for fashion and beauty brands: part-time contracts, projects and monthly retainers. London or remote.</p>
-      </div>
-      <figcaption>This page's own search listing: a 58-character title and a 143-character description, both written to show in full.</figcaption>
-    </figure>
-  </header>
+  </div>
+</header>
+
+<main class="page">
 
   <section id="ibiza-beauty-store" aria-labelledby="ibs-title">
     <h2 id="ibs-title">Ibiza Beauty Store</h2>
@@ -315,9 +362,28 @@
     <p style="margin-top:1.25rem"><a href="https://www.daisymudpie.com">daisymudpie.com</a></p>
   </section>
 
+  <section id="beyond-shopify" aria-labelledby="beyond-title">
+    <h2 id="beyond-title">Beyond Shopify</h2>
+    <p class="standfirst">SambaCouture, my crystal stagewear label for fitness competitors, built on Squarespace.</p>
+    <ul>
+      <li>Designed the pieces, the brand identity and the Squarespace store, built around editorial storytelling and conversion</li>
+      <li>Orders up 150% in 12 months, driven by Instagram Reels</li>
+      <li>Official sponsor of the FMG show in Cancún, 2026, with clients competing across WBFF and FMG</li>
+    </ul>
+    <p style="margin-top:1.25rem"><a href="https://sambacouture.com">sambacouture.com</a> and <a href="https://www.instagram.com/sambacouture">@sambacouture on Instagram</a></p>
+  </section>
+
   <section id="tools" aria-labelledby="tools-title">
     <h2 id="tools-title">Tools</h2>
-    <p class="tools">Shopify, Liquid, Shopify Markets, Google Analytics 4, Search Console, Merchant Center, Semrush, Ahrefs, structured data, Klaviyo, Python with the Claude Agent SDK, and Figma.</p>
+    <p class="tools">Shopify, Liquid, Shopify Markets, Google Analytics 4, Search Console, Merchant Center, Semrush, Ahrefs, structured data, Klaviyo, Python with the Claude Agent SDK, and Figma. I also build on Squarespace, Wix and WordPress.</p>
+    <figure class="listing" style="margin:2rem 0">
+      <div class="listing-box" aria-hidden="true">
+        <p class="listing-url">elinritter.co.uk</p>
+        <p class="listing-title">Elin Ritter | Shopify SEO &amp; AI Search for Fashion &amp; Beauty</p>
+        <p class="listing-desc">Freelance Shopify SEO and AI search (GEO) for fashion and beauty brands: part-time contracts, projects and monthly retainers. London or remote.</p>
+      </div>
+      <figcaption>This page's own search listing: a 58-character title and a 143-character description, both written to show in full.</figcaption>
+    </figure>
     <p class="small">Trained at Central Saint Martins. Earlier e-commerce and digital work for LK Bennett, Marks &amp; Spencer and Thomson Reuters. Native English, Spanish, Swedish and Portuguese; business French, German and Italian. Right to work in the UK and EU.</p>
   </section>
 
