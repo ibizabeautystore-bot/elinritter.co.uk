@@ -187,6 +187,60 @@
   }
   .note { font-size: 0.875rem; color: var(--muted); margin-top: 0.9rem; }
 
+  /* Project heroes: title and first paragraph over the project image */
+  .project-hero {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: clamp(20rem, 46vw, 28rem);
+    margin: 0 0 2.25rem;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: var(--ink);
+    color: #fff;
+  }
+  .project-hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .project-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(42, 22, 48, 0.94) 0%, rgba(42, 22, 48, 0.6) 42%, rgba(42, 22, 48, 0.05) 100%);
+  }
+  .project-hero-text {
+    position: relative;
+    z-index: 1;
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+    max-width: 42rem;
+  }
+  .project-hero h2 { color: #fff; }
+  .project-hero .standfirst { color: rgba(255, 255, 255, 0.92); margin: 0; }
+
+  /* Illustrations and screenshots: shown whole on a tint, text beside them */
+  .project-hero--contain { background: var(--tint); color: var(--ink); align-items: center; }
+  .project-hero--contain::after { content: none; }
+  .project-hero--contain img {
+    position: relative;
+    inset: auto;
+    height: auto;
+    max-height: 18rem;
+    object-fit: contain;
+    padding: 1.5rem 1.5rem 0;
+  }
+  .project-hero--contain h2 { color: var(--ink); }
+  .project-hero--contain .standfirst { color: var(--muted); }
+  .project-hero--blend img { mix-blend-mode: multiply; }
+  @media (min-width: 52rem) {
+    .project-hero--contain { grid-template-columns: 1fr 1fr; }
+    .project-hero--contain img { order: 2; max-height: 24rem; padding: 1.5rem; }
+    .project-hero--contain .project-hero-text { order: 1; }
+  }
+
   .two-col { display: grid; gap: 0 3rem; }
   @media (min-width: 52rem) {
     .two-col { grid-template-columns: 1fr 1fr; }
@@ -235,8 +289,13 @@
 <main class="page">
 
   <section id="ibiza-beauty-store" aria-labelledby="ibs-title">
-    <h2 id="ibs-title">Ibiza Beauty Store</h2>
-    <p class="standfirst">A beauty and wellness retailer on Shopify that sells in 20 markets from a single store. I run its search, localisation and store build.</p>
+    <div class="project-hero">
+      <img src="https://elinritter.my.canva.site/_assets/media/6cf293ff0d7caa4ae60190dd881c7f0c.jpg" alt="Two models holding Nu Skin beauty devices" loading="lazy" decoding="async" style="object-position:50% 30%">
+      <div class="project-hero-text">
+        <h2 id="ibs-title">Ibiza Beauty Store</h2>
+        <p class="standfirst">A beauty and wellness retailer on Shopify that sells in 20 markets from a single store. I run its search, localisation and store build.</p>
+      </div>
+    </div>
 
     <dl class="results">
       <div class="result">
@@ -297,7 +356,7 @@
           <li>Set up market-specific collections, catalogues and pricing</li>
           <li>Localised product content for how each region searches, rather than translating word for word</li>
           <li>Wrote market-specific metadata and structured data in each language</li>
-          <li>Built translated country landing pages for Switzerland, Canada and Mexico</li>
+          <li>Built landing pages for 13 countries, translated where needed: the UK, Spain, Germany, France, Switzerland, Canada, Mexico, Colombia, Peru, Chile, Argentina, Australia and India</li>
           <li>Set up TikTok Shop: catalogue, Shopify sync and shoppable posts</li>
           <li>Built Claudette (below) to keep the catalogue clean as products change</li>
         </ul>
@@ -307,16 +366,26 @@
   </section>
 
   <section id="claudette" aria-labelledby="claudette-title">
-    <h2 id="claudette-title">Claudette</h2>
-    <p class="standfirst">My Shopify SEO audit agent, built with Python, the Claude Agent SDK and the Shopify Admin API.</p>
+    <div class="project-hero project-hero--contain project-hero--blend">
+      <img src="https://elinritter.my.canva.site/_assets/media/bb861be15201015179a22702f884a32d.png" alt="Claudette, an illustrated portrait used as the agent's logo" loading="lazy" decoding="async" style="object-position:100% 50%">
+      <div class="project-hero-text">
+        <h2 id="claudette-title">Claudette</h2>
+        <p class="standfirst">My Shopify SEO audit agent, built with Python, the Claude Agent SDK and the Shopify Admin API.</p>
+      </div>
+    </div>
     <p>Claudette checks every product's meta title, meta description and image alt text. It lists the fixes it recommends, and I approve them before anything is published, so the AI speeds up the work without making the editorial calls.</p>
     <p class="stat-line">On 3 December 2026 it audited <strong>166</strong> products: <strong>137</strong> clean and <strong>29</strong> flagged for fixes.</p>
     <p style="margin-top:1.25rem"><a href="https://ibizabeautystore-bot.github.io/claudette-seo/">See the latest audit report</a></p>
   </section>
 
   <section id="mews-medical" aria-labelledby="mews-title">
-    <h2 id="mews-title">Mews Medical</h2>
-    <p class="standfirst">An SEO and local search audit for a private GP clinic with two London sites, Kensington and Marylebone.</p>
+    <div class="project-hero project-hero--contain">
+      <img src="https://elinritter.my.canva.site/_assets/media/a57a891696dd89acff9f93ecda014b1b.png" alt="The Mews Medical website homepage" loading="lazy" decoding="async" style="object-position:100% 50%">
+      <div class="project-hero-text">
+        <h2 id="mews-title">Mews Medical</h2>
+        <p class="standfirst">An SEO and local search audit for a private GP clinic with two London sites, Kensington and Marylebone.</p>
+      </div>
+    </div>
     <p>The task was to make each clinic rank for its own area without the two pages competing for the same searches.</p>
     <h3>What I delivered</h3>
     <ul>
@@ -333,16 +402,21 @@
     <h2 id="social-title">Social shops</h2>
     <p class="standfirst">Selling where customers already scroll: TikTok, Instagram and Facebook, connected to the Shopify catalogue.</p>
     <ul>
-      <li><strong>TikTok Shop</strong> for <a href="https://www.tiktok.com/@ibizabeautystore">Ibiza Beauty Store</a> and <a href="https://www.tiktok.com/@deessaibiza">DEESSA Ibiza</a>: catalogue setup, Shopify sync and shoppable posts</li>
-      <li><strong>Instagram and Facebook Shopping</strong> for <a href="https://www.instagram.com/ibizabeautystore">Ibiza Beauty Store</a> and <a href="https://www.instagram.com/deessaibiza">DEESSA Ibiza</a>, connected to the Shopify product catalogues</li>
-      <li><strong>Reels that sell:</strong> <a href="https://www.instagram.com/sambacouture">SambaCouture</a> orders up 150% in 12 months, driven by Instagram Reels; <a href="https://www.instagram.com/deessaibiza">DEESSA Ibiza</a>'s Instagram grown from 1,800 to 7,500+ followers</li>
+      <li><strong>TikTok Shop</strong> for <a href="https://www.tiktok.com/@ibizabeautystore">Ibiza Beauty Store</a> and <a href="https://www.tiktok.com/@deessaibiza">DEESSA</a>: catalogue setup, Shopify sync and shoppable posts</li>
+      <li><strong>Instagram and Facebook Shopping</strong> for <a href="https://www.instagram.com/ibizabeautystore">Ibiza Beauty Store</a> and <a href="https://www.instagram.com/deessaibiza">DEESSA</a>, connected to the Shopify product catalogues</li>
+      <li><strong>Reels that sell:</strong> <a href="https://www.instagram.com/sambacouture">SambaCouture</a> orders up 150% in 12 months, driven by Instagram Reels; <a href="https://www.instagram.com/deessaibiza">DEESSA</a>'s Instagram grown from 1,800 to 7,500+ followers</li>
       <li><strong>Influencer sales funnel</strong> for international wellness influencer <a href="https://www.instagram.com/iamedsonbrandao">Edson Brandão</a>: a multilingual landing page, a WhatsApp group funnel and ManyChat conversation flows</li>
     </ul>
   </section>
 
   <section id="deessa-ibiza" aria-labelledby="deessa-title">
-    <h2 id="deessa-title">DEESSA Ibiza</h2>
-    <p class="standfirst">My own sustainable swimwear label. I built the brand, the collections and the Shopify store, and sold it direct, through boutiques and on marketplaces.</p>
+    <div class="project-hero">
+      <img src="https://elinritter.my.canva.site/_assets/media/31e1864acbea4bd55a74328df8438dbb.jpg" alt="A model in a DEESSA bikini at sunset in Ibiza" loading="lazy" decoding="async" style="object-position:50% 22%">
+      <div class="project-hero-text">
+        <h2 id="deessa-title">DEESSA</h2>
+        <p class="standfirst">My own sustainable swimwear label. I built the brand, the collections and the Shopify store, and sold it direct, through boutiques and on marketplaces.</p>
+      </div>
+    </div>
 
     <dl class="results">
       <div class="result">
@@ -385,8 +459,13 @@
   </section>
 
   <section id="daisy-mud-pie" aria-labelledby="dmp-title">
-    <h2 id="dmp-title">Daisy Mud Pie</h2>
-    <p class="standfirst">A bespoke cake studio. I rebuilt the site from scratch, moving it from Wix to Shopify, and now run it on a monthly retainer, including all the SEO and image work.</p>
+    <div class="project-hero">
+      <img src="https://elinritter.my.canva.site/_assets/media/22b8baee28ce5d598316f319cb2ece5d.png" alt="A Daisy Mud Pie cake decorated with sugar flowers" loading="lazy" decoding="async" style="object-position:50% 45%">
+      <div class="project-hero-text">
+        <h2 id="dmp-title">Daisy Mud Pie</h2>
+        <p class="standfirst">A bespoke cake studio. I rebuilt the site from scratch, moving it from Wix to Shopify, and now run it on a monthly retainer, including all the SEO and image work.</p>
+      </div>
+    </div>
     <ul>
       <li>A complete rebuild: new information architecture around how customers find and enquire about bespoke cakes</li>
       <li>Designed the wireframes, user flows and visual system in Figma before the migration</li>
@@ -399,8 +478,13 @@
   </section>
 
   <section id="beyond-shopify" aria-labelledby="beyond-title">
-    <h2 id="beyond-title">Beyond Shopify</h2>
-    <p class="standfirst">SambaCouture, my crystal stagewear label for fitness competitors, built on Squarespace.</p>
+    <div class="project-hero">
+      <img src="https://elinritter.my.canva.site/_assets/media/bb2f82a0090788ae0caebc7924ef4c82.jpg" alt="A competitor on stage in SambaCouture crystal stagewear" loading="lazy" decoding="async" style="object-position:50% 30%">
+      <div class="project-hero-text">
+        <h2 id="beyond-title">Beyond Shopify</h2>
+        <p class="standfirst">SambaCouture, my crystal stagewear label for fitness competitors, built on Squarespace.</p>
+      </div>
+    </div>
     <ul>
       <li>Designed the pieces, the brand identity and the Squarespace store, built around editorial storytelling and conversion</li>
       <li>Orders up 150% in 12 months, driven by Instagram Reels</li>
