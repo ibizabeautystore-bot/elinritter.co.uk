@@ -199,7 +199,7 @@
     background: var(--ink);
     color: #fff;
   }
-  .project-hero img {
+  .project-hero img, .project-hero video {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -399,8 +399,13 @@
   </section>
 
   <section id="social-shops" aria-labelledby="social-title">
-    <h2 id="social-title">Social shops</h2>
-    <p class="standfirst">Selling where customers already scroll: TikTok, Instagram and Facebook, connected to the Shopify catalogue.</p>
+    <div class="project-hero">
+      <video class="project-hero-video" src="https://elinritter.my.canva.site/_assets/video/4be282210c995cac68e7d1c1937bbe15.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <div class="project-hero-text">
+        <h2 id="social-title">Social shops</h2>
+        <p class="standfirst">Selling where customers already scroll: TikTok, Instagram and Facebook, connected to the Shopify catalogue.</p>
+      </div>
+    </div>
     <ul>
       <li><strong>TikTok Shop</strong> for <a href="https://www.tiktok.com/@ibizabeautystore">Ibiza Beauty Store</a> and <a href="https://www.tiktok.com/@deessaibiza">DEESSA</a>: catalogue setup, Shopify sync and shoppable posts</li>
       <li><strong>Instagram and Facebook Shopping</strong> for <a href="https://www.instagram.com/ibizabeautystore">Ibiza Beauty Store</a> and <a href="https://www.instagram.com/deessaibiza">DEESSA</a>, connected to the Shopify product catalogues</li>
@@ -524,5 +529,18 @@
   </footer>
 
 </main>
+<script>
+  // Play the Social shops video only while it is on screen, and never for visitors who ask for reduced motion.
+  (function () {
+    var v = document.querySelector('.project-hero-video');
+    if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) { v.preload = 'auto'; v.play().catch(function () {}); return; }
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(function () {}); } else { v.pause(); }
+      });
+    }, { rootMargin: '200px' }).observe(v);
+  })();
+</script>
 </body>
 </html>
