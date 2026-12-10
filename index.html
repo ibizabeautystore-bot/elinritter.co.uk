@@ -84,28 +84,16 @@
     align-content: end;
   }
   .hero-text { max-width: 34rem; }
-  @media (max-width: 51.99rem) { .hero { margin-top: -4.5rem; } }
-  .hero-photo { position: relative; }
-  .hero-photo img {
+  .hero { padding-top: clamp(3rem, 8vw, 5.5rem); }
+  .portrait {
     display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
+    width: clamp(6rem, 14vw, 8.5rem);
+    height: clamp(6rem, 14vw, 8.5rem);
+    border-radius: 50%;
     object-fit: cover;
     object-position: 50% 25%;
-    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
-            mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
-  }
-  @media (min-width: 52rem) {
-    .hero { min-height: min(88vh, 46rem); padding-top: clamp(3rem, 9vw, 7rem); }
-    .hero-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 52%; }
-    .hero-photo img {
-      height: 100%;
-      aspect-ratio: auto;
-      object-position: 50% 30%;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%);
-              mask-image: linear-gradient(to right, transparent 0%, #000 38%);
-    }
+    border: 3px solid rgba(255, 255, 255, 0.85);
+    margin: 0 0 1.5rem;
   }
   .hero h1 { color: #fff; }
   .hero .role { color: #f4c6dc; }
@@ -113,6 +101,8 @@
   .hero .button { border-color: rgba(255, 255, 255, 0.85); color: #fff; }
   .hero .button.primary { background: #fff; border-color: #fff; color: var(--ink); }
   .hero .button:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .hero .button.hot { background: #ff1493; border-color: #ff1493; color: var(--ink); }
+  .hero .button.hot:hover { background: #fff; border-color: #fff; color: var(--ink); }
   .hero a:focus-visible, .hero .button:focus-visible { outline-color: #fff; }
 
   .hero h1 {
@@ -162,7 +152,7 @@
   .standfirst { font-size: 1.2rem; color: var(--muted); margin: 0 0 2.25rem; max-width: var(--measure); }
   h3 { font: 600 1.05rem/1.3 var(--text); margin: 2rem 0 0.6rem; }
   p, li { max-width: var(--measure); }
-  ul { padding-left: 1.15rem; margin: 0; }
+  ul, ol { padding-left: 1.15rem; margin: 0; }
   li { margin-bottom: 0.4rem; }
   li::marker { color: var(--accent); }
 
@@ -269,18 +259,16 @@
 </head>
 <body>
 <header class="hero-band">
-  <div class="hero-photo">
-    <img src="hero.jpg" alt="Elin Ritter" width="1100" height="1117" fetchpriority="high">
-  </div>
   <div class="hero">
     <div class="hero-text">
+      <img class="portrait" src="hero.jpg" alt="Elin Ritter" width="272" height="272" fetchpriority="high">
       <h1>Elin Ritter</h1>
       <p class="role">Shopify SEO, AI search and social shops for fashion and beauty brands</p>
       <p class="intro" style="margin-top:1.25rem">I make Shopify stores easier to find on Google and in AI answers, in six languages, and connect them to TikTok Shop, Instagram and Facebook. I work freelance: part-time contracts of two to three days a week, fixed projects and monthly retainers, in London or remote.</p>
       <div class="actions">
         <a class="button primary" href="mailto:elin@elinritter.co.uk">Email me</a>
         <a class="button" href="https://www.linkedin.com/in/elinritter/">LinkedIn</a>
-        <a class="button" href="https://elinritter.my.canva.site/">Design portfolio</a>
+        <a class="button hot" href="https://elinritter.my.canva.site/">Digital Design Portfolio &rsaquo;</a>
       </div>
     </div>
   </div>
@@ -358,7 +346,7 @@
           <li>Wrote market-specific metadata and structured data in each language</li>
           <li>Built landing pages for 13 countries, translated where needed: the UK, Spain, Germany, France, Switzerland, Canada, Mexico, Colombia, Peru, Chile, Argentina, Australia and India</li>
           <li>Set up TikTok Shop: catalogue, Shopify sync and shoppable posts</li>
-          <li>Built Claudette (below) to keep the catalogue clean as products change</li>
+          <li>Built Claudette (below): an AI content team and an SEO audit agent</li>
         </ul>
       </div>
     </div>
@@ -367,13 +355,38 @@
 
   <section id="claudette" aria-labelledby="claudette-title">
     <div class="project-hero project-hero--contain project-hero--blend">
-      <img src="https://elinritter.my.canva.site/_assets/media/bb861be15201015179a22702f884a32d.png" alt="Claudette, an illustrated portrait used as the agent's logo" loading="lazy" decoding="async" style="object-position:100% 50%">
+      <img src="https://elinritter.my.canva.site/_assets/media/bb861be15201015179a22702f884a32d.png" alt="Claudette, an illustrated portrait used as the agents' logo" loading="lazy" decoding="async" style="object-position:100% 50%">
       <div class="project-hero-text">
         <h2 id="claudette-title">Claudette</h2>
-        <p class="standfirst">My Shopify SEO audit agent, built with Python, the Claude Agent SDK and the Shopify Admin API.</p>
+        <p class="standfirst">AI agents I designed and run for Ibiza Beauty Store: a content team that takes an article from search data to publication, and an SEO audit agent. Built with Python, the Claude API, the Shopify Admin API and Google Search Console.</p>
       </div>
     </div>
-    <p>Claudette checks every product's meta title, meta description and image alt text. It lists the fixes it recommends, and I approve them before anything is published, so the AI speeds up the work without making the editorial calls.</p>
+
+    <h3>Claudette Content: a multi-agent content team</h3>
+    <p>Eight agents each do one job and hand a structured file to the next. Every handoff is logged and timed, and nothing goes live until I approve it in a Google Sheet.</p>
+    <div class="two-col">
+      <div>
+        <ol>
+          <li><strong>Scout</strong> finds searches the store appears for in Google but doesn't win</li>
+          <li><strong>Auditor</strong> decides whether to improve an existing article or write a new one</li>
+          <li><strong>Researcher</strong> finds published studies on PubMed and Europe PMC</li>
+          <li><strong>Briefer</strong> plans the article and gathers the only facts the Writer may use</li>
+        </ol>
+      </div>
+      <div>
+        <ol start="5">
+          <li><strong>Writer</strong> drafts in the store's voice, listing the source of every fact</li>
+          <li><strong>Reviewer</strong> checks facts, banned claims, links and product markets, and sends drafts back up to twice</li>
+          <li><strong>Publisher</strong> saves drafts hidden in Shopify, publishes only what I approve, and tells Google</li>
+          <li><strong>Measurer</strong> reports clicks, AI-assistant visits and orders for each article every week</li>
+        </ol>
+      </div>
+    </div>
+    <p>When I reject a draft, my note becomes a rule every agent follows from the next run. It runs every Monday on GitHub Actions.</p>
+    <p class="stat-line">Live since December 2026. Its first run ranked <strong>60</strong> search openings. A draft takes <strong>3–5</strong> minutes and costs under $1 in Claude usage. First articles: <a href="https://ibizabeautystore.com/blogs/latest-beauty-and-wellness-news/glopro-microneedling-how-to-use-it-who-it-suits-and-what-to">GloPRO microneedling guide</a> and <a href="https://ibizabeautystore.com/blogs/latest-beauty-and-wellness-news/ageloc-galvanic-spa-how-to-use">ageLOC Galvanic Spa guide</a>.</p>
+
+    <h3>The SEO audit agent</h3>
+    <p>Checks every product's meta title, meta description and image alt text. It lists the fixes it recommends, and I approve them before anything is published, so the AI speeds up the work without making the editorial calls.</p>
     <p class="stat-line">On 3 December 2026 it audited <strong>166</strong> products: <strong>137</strong> clean and <strong>29</strong> flagged for fixes.</p>
     <p style="margin-top:1.25rem"><a href="https://ibizabeautystore-bot.github.io/claudette-seo/">See the latest audit report</a></p>
   </section>
@@ -500,7 +513,7 @@
 
   <section id="tools" aria-labelledby="tools-title">
     <h2 id="tools-title">Tools</h2>
-    <p class="tools">Shopify, Liquid, Shopify Markets, Google Analytics 4, Search Console, Merchant Center, Semrush, Ahrefs, structured data, TikTok Shop, Facebook and Instagram Shopping, Klaviyo, Python with the Claude Agent SDK, Figma and Adobe Firefly. I also build on Squarespace, Wix and WordPress.</p>
+    <p class="tools">Shopify, Liquid, Shopify Markets, Google Analytics 4, Search Console, Merchant Center, Semrush, Ahrefs, structured data, TikTok Shop, Facebook and Instagram Shopping, Klaviyo, Python with the Claude API, GitHub Actions, Figma and Adobe Firefly. I also build on Squarespace, Wix and WordPress.</p>
     <figure class="listing" style="margin:2rem 0">
       <div class="listing-box" aria-hidden="true">
         <p class="listing-url">elinritter.co.uk</p>
@@ -523,7 +536,7 @@
     <ul class="contact">
       <li><a href="mailto:elin@elinritter.co.uk">elin@elinritter.co.uk</a></li>
       <li><a href="https://www.linkedin.com/in/elinritter/">linkedin.com/in/elinritter</a></li>
-      <li><a href="https://elinritter.my.canva.site/">Design portfolio</a></li>
+      <li><a href="https://elinritter.my.canva.site/">Digital Design Portfolio &rsaquo;</a></li>
     </ul>
     <p class="small">CV available on request.</p>
   </footer>
