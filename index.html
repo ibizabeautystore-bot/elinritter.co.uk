@@ -243,6 +243,26 @@
     .two-col { grid-template-columns: 1fr 1fr; }
   }
 
+  /* No paid ads banner */
+  .no-ads {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 0.75rem;
+    padding: clamp(1.4rem, 4vw, 2rem) clamp(1.25rem, 4vw, 2rem);
+    margin: 0 0 2rem;
+    border-left: 6px solid #ff1493;
+  }
+  .no-ads p { margin: 0; max-width: var(--measure); }
+  .no-ads .big {
+    font: 600 clamp(2rem, 6vw, 3.25rem)/1.02 var(--display);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.75rem;
+    max-width: none;
+  }
+  .no-ads .big span { color: #ff1493; }
+  .no-ads .small { color: rgba(255, 255, 255, 0.88); font-size: 1.1rem; }
+  .solved { font-size: 1.15rem; max-width: var(--measure); margin: 0 0 2rem; }
+
   .stat-line {
     background: var(--tint);
     border-radius: 0.75rem;
@@ -292,6 +312,14 @@
       </div>
     </div>
 
+    <div class="no-ads">
+      <p class="big">Zero paid ads. <span>Every result here is organic.</span></p>
+      <p class="small">The brand prohibits paid social ads for its products, and the competitors ranking above the store on Google all pay for search ads. Every visit, order and sale below was earned without ad spend: from Google's organic results, AI answers and social shops.</p>
+    </div>
+
+    <h3>What I solved</h3>
+    <p class="solved">With paid social ruled out and competitors paying for the top of Google, organic search had to do all the work. I turned one Shopify store into 20 local shops: each market gets its own catalogue, prices and currency, in its own language, written for how people there actually search. Organic sessions nearly tripled, search now brings in 54% of all sales, and AI assistants have become a sales channel that converts. All of it is run by one person.</p>
+
     <dl class="results">
       <div class="result">
         <dt>Organic sessions<span>714 to 2,081 a year</span></dt>
@@ -337,6 +365,7 @@
       <div>
         <h3>The constraints</h3>
         <ul>
+          <li><strong>No paid ads: the brand prohibits paid social ads, while the competitors above the store on Google all run paid search ads</strong></li>
           <li>One store, not a network of country sites</li>
           <li>20 markets, each with its own currency</li>
           <li>Product availability differs by country, so each market needs its own catalogue</li>
