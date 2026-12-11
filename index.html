@@ -67,14 +67,21 @@
   /* Hero */
   .hero-band {
     background-color: var(--ink);
-    /* Photo goes in the last layer: , url("hero.jpg") */
-    background-image: radial-gradient(120% 90% at 85% 10%, rgba(168, 51, 109, 0.55) 0%, rgba(42, 22, 48, 0) 60%),
-                      linear-gradient(160deg, #3a1d42 0%, #2a1630 55%, #1f1024 100%);
+    /* Bougainvillea photo, darkened on the left so the white text stays readable */
+    background-image: linear-gradient(90deg, rgba(31, 16, 36, 0.88) 0%, rgba(31, 16, 36, 0.66) 45%, rgba(31, 16, 36, 0.12) 100%),
+                      url("hero-bg.jpg");
     background-size: cover;
     background-position: center;
     color: #fff;
   }
   .hero-band { position: relative; overflow: hidden; }
+  @media (max-width: 40rem) {
+    .hero-band {
+      background-image: linear-gradient(180deg, rgba(31, 16, 36, 0.55) 0%, rgba(31, 16, 36, 0.82) 55%, rgba(31, 16, 36, 0.9) 100%),
+                        url("hero-bg.jpg");
+      background-position: 70% center;
+    }
+  }
   .hero {
     position: relative;
     max-width: 62rem;
